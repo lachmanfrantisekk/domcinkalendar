@@ -1,10 +1,17 @@
-const CACHE_NAME = 'domii-advent-2026-v2';
+const CACHE_NAME = 'domii-christmas-v3-1';
 const APP_FILES = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './calendar-data.js',
+  './content-data.json',
+  './admin-config.js',
   './manifest.webmanifest',
+  './admin/',
+  './admin/index.html',
+  './admin/admin.css',
+  './admin/admin.js',
   './public/icons/icon.svg',
   './public/icons/icon-192.png',
   './public/icons/icon-512.png'
@@ -24,15 +31,28 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // Admin UI and app shell can be served offline. Content data is network-first so
+  // newly committed GitHub edits appear as soon as the browser reconnects.
+  const isContent = url.pathname.endsWith('/content-data.json');
+  if (isContent) {
+    const cacheKey = new Request(new URL('./content-data.json', self.location.href).href);
+    event.respondWith(
+      fetch(request, { cache: 'no-store' }).then(response => {
+        if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(cacheKey, response.clone()));
+        return response;
+      }).catch(() => caches.match(cacheKey).then(cached => cached || Response.error()))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
       return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
+        if (response && response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
         return response;
       }).catch(() => caches.match('./index.html'));
     })

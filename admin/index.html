@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d30">
+  <title>Domii's Christmas · Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="admin-brand" href="../"><span class="brand-symbol">♡</span><span><strong>Domii's Christmas</strong><small>little things, lovingly arranged</small></span></a>
+      <a class="back-link" href="../">← Zpět na kalendář</a>
+    </header>
+
+    <section id="loginPanel" class="login-card">
+      <div class="login-emblem">✉</div>
+      <span class="eyebrow">A LITTLE PRIVATE CORNER</span>
+      <h1>Welcome back, Fanda.</h1>
+      <p class="muted">Přihlas se a připrav Domii další malé překvapení.</p>
+      <form id="loginForm" class="stack">
+        <label>Username<input id="username" name="username" autocomplete="username" required placeholder="fanda"></label>
+        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+        <p id="loginError" class="error" role="alert" hidden>Nesprávné přihlašovací údaje.</p>
+        <button class="primary-button" type="submit">Přihlásit se <span>→</span></button>
+      </form>
+      <p class="small-note">Jednoduchá vstupní brána pro osobní projekt. Repozitář je veřejný, proto přihlašovací údaje nejsou skutečným zabezpečením.</p>
+    </section>
+
+    <section id="tokenPanel" class="token-card" hidden>
+      <div class="section-kicker">GITHUB CONNECTION</div>
+      <h1>Propoj svůj GitHub</h1>
+      <p class="muted">Administrace ukládá změny přímo do souboru <code>content-data.json</code> v repozitáři <strong>domcinkalendar</strong>. K zápisu potřebuje krátkodobě dostupný GitHub token.</p>
+      <label>Fine-grained Personal Access Token<input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="token-help"><strong>Potřebná oprávnění:</strong><ol><li>Resource owner: tvůj GitHub účet</li><li>Repository access: pouze <code>domcinkalendar</code></li><li>Repository permissions → Contents: <strong>Read and write</strong></li></ol><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Vytvořit fine-grained token na GitHubu ↗</a></div>
+      <button id="connectGithub" class="primary-button" type="button">Připojit GitHub <span>→</span></button>
+      <p id="tokenStatus" class="status-line" role="status"></p>
+      <button id="logoutFromToken" class="quiet-button" type="button">Odhlásit se</button>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading">
+        <div><span class="eyebrow">YOUR LITTLE CONTROL ROOM</span><h1>Admin studio <span>💕</span></h1><p class="muted" id="githubIdentity">Připojeno ke GitHubu.</p></div>
+        <button id="logoutButton" class="quiet-button" type="button">Odhlásit</button>
+      </div>
+      <div class="save-bar"><span id="saveStatus">Změny se zatím neukládají automaticky.</span><button id="saveAll" class="primary-button" type="button">Uložit na GitHub <span>↑</span></button></div>
+      <div class="admin-layout">
+        <nav class="admin-nav" aria-label="Sekce administrace">
+          <button class="nav-item active" data-view="letters" type="button">💌 <span>Adventní vzkazy</span></button>
+          <button class="nav-item" data-view="missme" type="button">✉ <span>Open when you miss me</span></button>
+          <button class="nav-item" data-view="reasons" type="button">❤️ <span>Jar Full of Reasons</span></button>
+          <button class="nav-item" data-view="goodnight" type="button">🌙 <span>Goodnight, Domii</span></button>
+        </nav>
+        <div class="editor-area">
+          <section id="view-letters" class="editor-view active">
+            <div class="view-heading"><div><span class="section-kicker">DECEMBER · 2026</span><h2>Adventní vzkazy</h2><p class="muted">Upravuj texty v budoucích dopisových okénkách. Už proběhlé dny zůstávají uzamčené.</p></div></div>
+            <div id="letterEditors" class="letter-editors"></div>
+          </section>
+          <section id="view-missme" class="editor-view">
+            <div class="view-heading"><span class="section-kicker">A LETTER FOR ANY MOMENT</span><h2>Open when you miss me 💌</h2><p class="muted">Dopis, ke kterému se Domii může vracet kdykoliv.</p></div>
+            <div class="form-card stack"><label>Nadpis<input id="missTitle" type="text"></label><label>Krátký podnadpis<input id="missSubtitle" type="text"></label><label>Text dopisu<textarea id="missLetter" rows="12"></textarea></label><div class="preview-box"><span class="section-kicker">NÁHLED</span><h3 id="missPreviewTitle"></h3><p id="missPreviewText"></p></div></div>
+          </section>
+          <section id="view-reasons" class="editor-view">
+            <div class="view-heading"><span class="section-kicker">TINY NOTES, BIG FEELING</span><h2>A Jar Full of Reasons ❤️</h2><p class="muted">Každý lísteček se vytáhne jednou, než začne další kolo.</p></div>
+            <div id="reasonEditors" class="item-editors"></div><button id="addReason" class="secondary-button" type="button">+ Přidat další důvod</button>
+          </section>
+          <section id="view-goodnight" class="editor-view">
+            <div class="view-heading"><span class="section-kicker">SWEET DREAMS</span><h2>Goodnight, Domii 🌙</h2><p class="muted">Krátké večerní zprávy. Každý den se zobrazí jedna a během dne se nemění.</p></div>
+            <div id="goodnightEditors" class="item-editors"></div><button id="addGoodnight" class="secondary-button" type="button">+ Přidat večerní vzkaz</button>
+          </section>
+        </div>
+      </div>
+      <p class="admin-footnote">Uložením vytvoříš commit do větve <code>main</code>. GitHub Pages potom změny automaticky publikuje. Heslo vstupní brány je v tomto veřejném repozitáři čitelné; GitHub token se ukládá pouze do session tohoto prohlížeče.</p>
+    </section>
+  </main>
+  <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
+  <script src="../calendar-data.js"></script>
+  <script src="../admin-config.js"></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>

@@ -25,55 +25,56 @@
       <span class="brand-copy"><strong>Domii's Christmas</strong><small>made with love, just for you</small></span>
     </a>
     <div class="top-actions">
-      <button id="snowToggle" class="icon-button" type="button" aria-label="Zapnout nebo vypnout sněžení" title="Sněžení">
-        <span id="snowIcon">❄</span>
-      </button>
+      <button id="snowToggle" class="icon-button" type="button" aria-label="Zapnout nebo vypnout sněžení" title="Sněžení"><span id="snowIcon">❄</span></button>
       <button id="installButton" class="install-button" type="button" hidden><span>↥</span> Přidat na plochu</button>
     </div>
   </header>
 
   <main id="top" class="page-shell">
     <section class="intro-section">
-      <div class="eyebrow"><span class="eyebrow-star">✦</span> DECEMBER 2026 <span class="eyebrow-star">✦</span></div>
+      <div class="eyebrow"><span>✦</span> DECEMBER 2026 <span>✦</span></div>
       <h1>A little Christmas<br><em>world for you.</em></h1>
       <p class="intro-copy">Každý den jedno malé překvapení.<br>Všechno jen pro tebe, Domii. <span>💕</span></p>
       <div class="date-pill"><span class="date-dot"></span><span id="todayLabel">Připraveno na kouzelný prosinec</span></div>
     </section>
 
     <section class="village-card" aria-label="Adventní vesnička">
-      <div class="village-sky" aria-hidden="true">
-        <span class="moon"></span><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">✦</span>
-        <span class="cloud cloud-a"></span><span class="cloud cloud-b"></span>
-      </div>
+      <div class="village-sky" aria-hidden="true"><span class="moon"></span><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">✦</span><span class="cloud cloud-a"></span><span class="cloud cloud-b"></span></div>
       <div class="village-heading">
         <div><span class="mini-label">YOUR LITTLE ADVENT</span><h2>Vánoční vesnička</h2></div>
         <div class="progress-note"><strong id="progressCount">0 / 24</strong><span>otevřených dní</span></div>
       </div>
-      <div class="village-landscape" aria-hidden="true">
-        <div class="pine pine-left"><i></i><i></i><i></i></div>
-        <div class="pine pine-right"><i></i><i></i><i></i></div>
-        <div class="far-hill hill-one"></div><div class="far-hill hill-two"></div>
-        <div class="path-ribbon"></div>
-      </div>
+      <div class="village-landscape" aria-hidden="true"><div class="pine pine-left"><i></i><i></i><i></i></div><div class="pine pine-right"><i></i><i></i><i></i></div><div class="far-hill hill-one"></div><div class="far-hill hill-two"></div><div class="path-ribbon"></div></div>
       <div id="calendarGrid" class="calendar-grid" aria-label="24 adventních okének"></div>
       <div class="village-footer"><span>❄</span> A little bit of magic, every day <span>❄</span></div>
     </section>
 
     <section id="mailboxSection" class="mailbox-section" hidden>
-      <div class="section-heading">
-        <div><span class="mini-label">WAITING FOR THE RIGHT MOMENT</span><h2>Vánoční pošta</h2></div>
-        <span id="mailCount" class="mail-count">0</span>
-      </div>
-      <p class="section-description">Překvapení, která sis schovala na později. Nikam nespěchají. 💕</p>
+      <div class="section-heading"><div><span class="mini-label">WAITING FOR THE RIGHT MOMENT</span><h2>Vánoční pošta</h2></div><span id="mailCount" class="mail-count">0</span></div>
+      <p class="section-description">Překvapení, která sis schovala na některý z pracovních dnů. Nikam nespěchají. 💕</p>
       <div id="mailboxList" class="mailbox-list"></div>
     </section>
 
-    <section class="little-note">
-      <span class="note-sparkle">✧</span>
-      <p>Ne všechno musí být hned. Některé krásné chvíle si můžeme nechat na ten správný den.</p>
-      <span class="note-signature">with love, F. ♡</span>
+    <section class="cozy-section" aria-labelledby="cozyHeading">
+      <div class="section-heading cozy-section-heading"><div><span class="mini-label">LITTLE THINGS, JUST FOR YOU</span><h2 id="cozyHeading">A little more love</h2></div><span class="heading-heart">♡</span></div>
+      <div class="cozy-grid">
+        <article class="cozy-card miss-card">
+          <div class="cozy-art envelope-art" aria-hidden="true"><span>✉</span><i>♥</i></div>
+          <div class="cozy-card-copy"><span class="mini-label">WHEN YOU NEED A HUG</span><h3>Open when you miss me 💌</h3><p>Malý dopis ode mě, který můžeš otevřít kdykoliv.</p><button id="openMissMe" class="text-button" type="button">Otevřít dopis <span>→</span></button></div>
+        </article>
+        <article class="cozy-card jar-card">
+          <div class="cozy-art jar-art" aria-hidden="true"><span class="jar-lid"></span><span class="jar-glass"><i>♡</i><i>✧</i><i>♥</i><i>♡</i></span></div>
+          <div class="cozy-card-copy"><span class="mini-label">A LITTLE REMINDER</span><h3>A Jar Full of Reasons ❤️</h3><p>Malé důvody, proč jsi pro mě výjimečná. Jeden lísteček po druhém.</p><button id="drawReason" class="text-button" type="button">Vytáhnout lísteček <span>→</span></button></div>
+          <div id="reasonPaper" class="reason-paper" hidden aria-live="polite"></div>
+        </article>
+        <article class="cozy-card night-card">
+          <div class="night-art" aria-hidden="true"><span class="night-moon">☾</span><span class="night-star star-one">✦</span><span class="night-star star-two">✧</span><span class="night-window"><i></i></span></div>
+          <div class="cozy-card-copy"><span class="mini-label">A SOFT GOODNIGHT</span><h3>Goodnight, Domii 🌙</h3><p>Krátký vzkaz na dobrou noc, kdykoliv si ho budeš chtít přečíst.</p><button id="openGoodnight" class="text-button" type="button">Přečíst dnešní vzkaz <span>→</span></button></div>
+        </article>
+      </div>
     </section>
 
+    <section class="little-note"><span class="note-sparkle">✧</span><p>Ne všechno musí být hned. Některé krásné chvíle si můžeme nechat na ten správný den.</p><span class="note-signature">with love, F. ♡</span></section>
     <footer class="footer"><span>Made with</span> <span class="footer-heart">♥</span> <span>for Domii</span><span class="footer-year">· Christmas 2026</span></footer>
   </main>
 
@@ -91,20 +92,19 @@
       <button class="modal-close" type="button" aria-label="Zavřít">×</button>
       <div class="postpone-icon">✉</div>
       <span class="mini-label">SAVE A LITTLE MAGIC</span>
-      <h2 id="postponeTitle">Necháme si to na později?</h2>
-      <p class="postpone-copy">Tvoje překvapení bezpečně uložíme do vánoční pošty. Vyber den, kdy se ti bude hodit.</p>
-      <div class="postpone-actions">
-        <button id="postponeMonday" class="button button-primary" type="button">Přesunout na pondělí <span>→</span></button>
-        <label class="date-choice">Nebo vyber jiný den
-          <input id="postponeDate" type="date" min="2026-12-01" max="2026-12-24">
-        </label>
-        <button id="confirmCustomDate" class="button button-soft" type="button" disabled>Uložit na vybraný den</button>
+      <h2 id="postponeTitle">Na který den si to schováme?</h2>
+      <p class="postpone-copy">Vyber si některý z následujících pracovních dnů. Tvoje překvapení tam na tebe počká. 💕</p>
+      <div id="weekdayChoices" class="weekday-choices">
+        <button type="button" data-weekday="1">Po</button><button type="button" data-weekday="2">Út</button><button type="button" data-weekday="3">St</button><button type="button" data-weekday="4">Čt</button><button type="button" data-weekday="5">Pá</button>
       </div>
-      <p class="tiny-reassurance">Nic se neztratí. Až přijde správný čas, bude tu na tebe čekat. 💕</p>
+      <p id="weekdayPreview" class="weekday-preview" aria-live="polite">Vyber den v týdnu.</p>
+      <button id="confirmWeekday" class="button button-primary button-full" type="button" disabled>Odložit překvapení ♡</button>
+      <p class="tiny-reassurance">Nic se neztratí. Až přijde správný čas, bude tu na tebe čekat.</p>
     </section>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="calendar-data.js"></script>
   <script src="app.js" defer></script>
 </body>
 </html>

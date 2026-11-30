@@ -1,39 +1,70 @@
-# Domii's Christmas – adventní kalendář 2026
+# Domii's Christmas – v3.1
 
-Statická webová aplikace (PWA) bez databáze a administrace.
+Osobní vánoční PWA pro Domii. Hosting je GitHub Pages, editovatelný obsah je v `content-data.json` a spravuje se přes `/admin` pomocí GitHub Contents API. Není potřeba Cloudflare Worker ani D1.
 
-## Lokální náhled
+## Co je v projektu
 
-Neotvírejte `index.html` dvojklikem, protože PWA offline funkce a ukládání service workeru vyžadují webový server. Ve složce spusťte například:
+- `index.html`, `styles.css`, `app.js` – hlavní aplikace a adventní vesnička.
+- `calendar-data.js` – výchozí rozpis 24 dní, výběry, dopisy a tři cozy sekce.
+- `content-data.json` – živé úpravy textů z administrace.
+- `admin/index.html`, `admin/admin.js`, `admin/admin.css` – editor obsahu na `/admin/`.
+- `admin-config.js` – přihlašovací údaje jednoduché vstupní brány.
+- `service-worker.js`, `manifest.webmanifest` – PWA a offline cache.
+
+## Rozpis kalendáře
+
+- 12 dopisových okének.
+- 10 výběrových okének: Hug je v nabídce častěji než Kiss; Kiss se nabízí už od 2. prosince a v některých dalších výběrech.
+- 11. prosince je výhradně Kiss. Po výběru se objeví osobní vzkaz, že Domii může při příštím setkání začít ona a dát první pusu – kdykoliv bude chtít, bez termínu a bez povinnosti.
+- 18. prosince (pátek) je Christmas Baking.
+- Vzkazy nelze odkládat. Ostatní překvapení lze přesunout na nejbližší následující pondělí až pátek.
+
+## Administrace `/admin/`
+
+Přihlašovací údaje vstupní brány jsou v `admin-config.js`. Majitel si vyžádal jednoduché řešení s údaji uloženými v repozitáři.
+
+**Upozornění:** Pokud je repozitář veřejný, kdokoliv může otevřít zdrojový soubor `admin-config.js` a přečíst si přihlašovací údaje. Přihlašovací formulář je pouze jednoduchá vstupní brána, nikoliv skutečná ochrana soukromí.
+
+### První připojení administrace k GitHubu
+
+Administrace zapisuje `content-data.json` přímo do větve `main` přes GitHub Contents API. K tomu je potřeba Fine-grained Personal Access Token:
+
+1. Otevři https://github.com/settings/personal-access-tokens/new.
+2. Vyber svůj GitHub účet jako Resource owner.
+3. Repository access nastav na **Only select repositories** a vyber `domcinkalendar`.
+4. V Repository permissions nastav **Contents → Read and write**.
+5. Vytvoř token a zkopíruj ho.
+6. Otevři `/admin/`, přihlas se a token vlož do pole pro připojení GitHubu.
+
+Token se ukládá jen do `sessionStorage` aktuálního prohlížeče a není součástí repozitáře. Po zavření relace může být potřeba token zadat znovu. Nikdy nevkládej token do veřejného souboru ani do commitu.
+
+Po kliknutí na **Uložit na GitHub** administrace vytvoří commit do `main`; GitHub Pages následně změny publikuje. Úpravy budoucích dopisů jsou povolené, minulé dopisové dny jsou v editoru uzamčené.
+
+## Testování
+
+Otevři `https://domcinkalendar.frantiseklachman.com/?preview=1` pro odemčení všech 24 okének. Preview parametr nepoužívej v odkazu pro Domii.
+
+Pro lokální test lze použít jednoduchý HTTP server z kořenové složky:
 
 ```bash
 python -m http.server 8000
 ```
 
-Potom otevřete `http://localhost:8000/?preview=1`.
+Potom otevři `http://localhost:8000/?preview=1`.
 
-Parametr `?preview=1` odemkne všechna okénka pouze pro testování. Na ostré adrese jej nepoužívejte.
+## Nasazení přes GitHub Desktop
 
-## Nasazení na GitHub Pages
+1. Stáhni ZIP nové verze a rozbal ho.
+2. V GitHub Desktop otevři **Repository → Show in Explorer**.
+3. Zkopíruj obsah rozbalené složky do kořene lokálního repozitáře `domcinkalendar`; potvrď nahrazení souborů. Skrytou složku `.git` nemaž.
+4. V GitHub Desktop vytvoř commit, například `Build Domii's Christmas v3.1`.
+5. Klikni na **Push origin** a počkej na úspěšný GitHub Pages deployment.
+6. Otevři web a otestuj `?preview=1`.
 
-Nahrajte obsah celé této složky do kořenové složky GitHub repozitáře a v **Settings → Pages** nastavte publikování z větve `main`, složky `/ (root)`. V poli Custom domain nastavte `domcinkalendar.frantiseklachman.com` a uložte. DNS záznam subdomény musí ukazovat na GitHub Pages podle aktuálních pokynů GitHubu.
+## Ukládání a offline režim
 
-## Chování
-
-- Okénka se odemykají podle data v časovém pásmu Europe/Prague.
-- Na testování použijte `?preview=1`.
-- Výběry a odložená překvapení se ukládají do `localStorage` v konkrétním prohlížeči.
-- Víkendové překvapení lze přesunout na následující pondělí nebo na jiný den do 24. 12. 2026.
-- Aplikaci je možné nainstalovat na plochu po nasazení na HTTPS.
-
-## Důležité
-
-Protože aplikace nemá backend, stav se nesynchronizuje mezi různými telefony nebo prohlížeči. Po vymazání dat webu v prohlížeči se lokální postup může ztratit. Před nasazením ověřte, že custom domain a HTTPS fungují.
-
-## Verze 2 – přehlednější okénka
-
-- Každý domeček nyní zobrazuje typ překvapení, krátký název a popis ještě před otevřením.
-- Zprávy v okénkách mají sjednocené zarovnání, větší čitelnost a lepší zalamování textu na telefonech.
-- Výběrové dny 9 a 21 byly upraveny na Hug / Kiss / Cuddle, aby nevyžadovaly kupování ani chystání dalších věcí.
-- Cache service workeru byla navýšena na v2, aby se po nasazení stáhly opravené soubory.
-- Lokální klíč úložiště je v2, takže staré testovací volby se nepřenesou do nové verze.
+- Kalendářní postup, vybrané dárky, odložené překvapení a vylosované lístečky se ukládají lokálně v prohlížeči Domii.
+- Texty dopisů, Open when you miss me, Jar Full of Reasons a Goodnight zprávy se ukládají do `content-data.json` v GitHubu.
+- Úpravy v administraci vyžadují internet a GitHub token.
+- PWA ukládá statické soubory do cache. `content-data.json` se načítá network-first, aby se nové úpravy po připojení dostaly do aplikace.
+- Lokální postup se nesynchronizuje mezi různými zařízeními.
