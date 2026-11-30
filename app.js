@@ -1,6 +1,6 @@
 'use strict';
 
-const STORAGE_KEY = 'domii-advent-2026-v1';
+const STORAGE_KEY = 'domii-advent-2026-v2';
 const PREVIEW_MODE = new URLSearchParams(location.search).get('preview') === '1';
 const MAX_DAY = 24;
 
@@ -13,7 +13,7 @@ const DAYS = [
   { day: 6, title: 'A little hug from me', subtitle: 'A Sunday note', type: 'letter', weekend: true, icon: '🧸', letter: `Ahoj Domii 💕\n\nPosílám ti malé virtuální objetí. Až se zase uvidíme, vyměníme ho za opravdové.\n\nDoufám, že máš hezkou neděli, můžeš si trochu odpočinout a že tě dnes potká něco, co ti udělá radost. Myslím na tebe. ❤️` },
   { day: 7, title: 'A Monday pick-me-up', subtitle: 'A little start-of-week gift', type: 'choice', choices: [ ['💋','Three Kisses','Tři malé polibky, jeden za každou starost.'], ['🤗','Double Hug','Dvojité objetí pro lepší pondělí.'], ['🧸','Cuddle Break','Přestávka na mazlení.'] ] },
   { day: 8, title: 'A little reminder', subtitle: 'Something I wanted you to know', type: 'letter', icon: '🌷', letter: `Domii,\n\nMám rád tvoji společnost a to, jak se vedle tebe cítím. Je příjemné mít někoho, s kým se můžu smát, povídat si a těšit se na další společné chvíle.\n\nJsem rád, že se poznáváme, a těším se, co všechno nás ještě čeká. 💕` },
-  { day: 9, title: 'Choose your little treat', subtitle: 'A tiny dose of sweetness', type: 'choice', choices: [ ['🍫','Something Sweet','Něco čokoládového podle tvého výběru.'], ['☕','Hot Cocoa','Horké kakao a cozy nálada.'], ['🍓','Sweet Surprise','Malá sladká pozornost ode mě.'] ] },
+  { day: 9, title: 'A little dose of affection', subtitle: 'Choose your little surprise', type: 'choice', choices: [ ['🤗','Hug','Jedno dlouhé objetí jen pro tebe.'], ['💋','Kiss','Sladký polibek, kdykoliv budeš chtít.'], ['🧸','Cuddle','Mazlení bez spěchu a bez limitu.'] ] },
   { day: 10, title: 'Official announcement', subtitle: 'A very important Christmas statement', type: 'letter', icon: '📜', letter: `OFICIÁLNÍ OZNÁMENÍ 💌\n\nPo důkladném průzkumu bylo potvrzeno, že Domii je:\n\n• moc krásná,\n• občas trochu roztomilý blázínek,\n• skvělá společnost,\n• a někdo, komu chci dělat radost.\n\nZávěrem se potvrzuje, že bych si ji vybral znovu.\n\nPodepsán: její osobní fanoušek. ❤️` },
   { day: 11, title: 'Kiss delivery', subtitle: 'Select your delivery', type: 'choice', choices: [ ['💋','Classic Kiss','Jeden pořádný polibek.'], ['😘','Forehead Kiss','Polibek na čelo, jen tak.'], ['😉','Surprise Kiss','Překvapivý polibek podle mého výběru.'] ] },
   { day: 12, title: 'Weekend affection', subtitle: 'A little Saturday treat', type: 'choice', weekend: true, choices: [ ['🫂','Long Hug','Dlouhé objetí na přivítanou.'], ['💗','Cuddle','Chvilka, kdy nemusíme nic řešit.'], ['💋','Extra Kiss','Jeden navíc. Protože proč ne.'] ] },
@@ -25,11 +25,41 @@ const DAYS = [
   { day: 18, title: 'Christmas Baking', subtitle: 'Let’s make something sweet', type: 'baking', icon: '🍪', choices: [ ['🍪','Gingerbread Cookies','Voňavé perníčky a vánoční nálada.'], ['🍫','Chocolate Cookies','Čokoládové sušenky, které zmizí rychlostí světla.'], ['🎄','Christmas Surprise','Vybereme něco dobrého společně.'] ], letter: `Domii, dneska nás čeká něco sladkého! 🍪\n\nRád bych si s tebou užil trochu vánočního pečení. Trocha mouky, něco dobrého v troubě a hlavně příjemný čas spolu.\n\nVyber, na co máš chuť. Přesný čas si domluvíme tak, aby se nám to oběma hodilo. ❤️` },
   { day: 19, title: 'Weekend cuddles', subtitle: 'A Saturday-size dose of affection', type: 'choice', weekend: true, choices: [ ['🧸','Cuddle Time','Mazlení, dokud se nám bude chtít.'], ['💋','A Little Kiss','Polibek jen tak.'], ['🤗','Warm Hug','Objetí, které zahřeje.'] ] },
   { day: 20, title: 'A little Christmas love', subtitle: 'A Sunday note for you', type: 'letter', weekend: true, icon: '🕯️', letter: `Domii 💕\n\nVánoce se pomalu blíží a já doufám, že si tenhle čas užíváš. Přeju ti pohodovou neděli, něco dobrého na zub a chvilku klidu.\n\nA posílám ti pusu na dálku. Tu opravdovou si necháme na příště. ❤️` },
-  { day: 21, title: 'A Monday little wish', subtitle: 'Choose something just for you', type: 'choice', choices: [ ['💗','Extra Affection','Hug, kiss nebo cuddle – dnes si vybíráš ty.'], ['☕','Cozy Moment','Teplý nápoj a společná chvilka.'], ['🎁','A Tiny Surprise','Malé překvapení ode mě.'] ] },
+  { day: 21, title: 'A little Monday love', subtitle: 'Choose what you need today', type: 'choice', choices: [ ['🤗','Big Hug','Pořádné objetí na lepší pondělí.'], ['💋','Sweet Kiss','Pusa, která ti zlepší den.'], ['🧸','Cuddle Time','Chvilka mazlení bez spěchu.'] ] },
   { day: 22, title: 'Something I appreciate', subtitle: 'A little love letter', type: 'letter', icon: '💐', letter: `Domii,\n\nVážím si toho, jaká jsi, i všech těch malých věcí, které možná bereš jako samozřejmost. Mám radost, že spolu trávíme čas a že se můžeme postupně poznávat víc a víc.\n\nDěkuju za všechny hezké chvíle. A těším se na další. 💕` },
   { day: 23, title: 'One more sleep', subtitle: 'A note before Christmas Eve', type: 'letter', icon: '⭐', letter: `Ahoj Domii 💕\n\nZítra už je Štědrý den! Chtěl jsem ti před Vánoci ještě jednou říct, že jsem rád, že tě mám ve svém životě.\n\nPřeju ti krásný, klidný večer plný pohody. Užij si zítřek, dobré jídlo, světýlka a všechny malé vánoční radosti.\n\nPosílám velkou pusu. ❤️` },
   { day: 24, title: 'Merry Christmas, Domii', subtitle: 'The sweetest little Christmas ending', type: 'final', icon: '🎁', letter: `Moje milá Domii 💕\n\nA jsme na konci našeho malého adventního dobrodružství. Doufám, že ti těchto 24 dní alespoň občas vykouzlilo úsměv na tváři. Přesně to jsem chtěl.\n\nChtěl jsem ti vytvořit něco malého, co ti každý den připomene, že na tebe myslím a že mi na tobě záleží.\n\nJsem rád, že se naše cesty potkaly. Těším se na všechny další chvíle, které nás čekají – na společný smích, obyčejné dny i nové vzpomínky.\n\nVeselé Vánoce, Domii. Mám tě moc rád. ❤️` }
+
 ];
+
+// Krátký a srozumitelný popis přímo pod každým domečkem.
+// Díky tomu Domii před otevřením pozná, jaký typ překvapení ji čeká.
+const TILE_INFO = {
+  1:  { kind: 'DOPIS', title: 'Úvodní přivítání', detail: 'První vánoční vzkaz od tebe.' },
+  2:  { kind: 'VÝBĚR', title: 'Hug · Kiss · Cuddle', detail: 'Vybereš si jednu ze tří něžností.' },
+  3:  { kind: 'DOPIS', title: 'Malý vzkaz', detail: 'Proč jsou obyčejné chvíle krásné.' },
+  4:  { kind: 'VÝBĚR', title: 'Pusa · objetí · mazlení', detail: 'Tři malé způsoby, jak tě potěšit.' },
+  5:  { kind: 'VÍKEND', title: 'Víkendové objetí', detail: 'Hug, Kiss nebo Cuddle. Lze odložit.' },
+  6:  { kind: 'DOPIS', title: 'Pusa na dálku', detail: 'Nedělní vzkaz, i když se nevidíte.' },
+  7:  { kind: 'VÝBĚR', title: 'Pondělní dávka lásky', detail: 'Tři polibky, dvojité objetí nebo mazlení.' },
+  8:  { kind: 'DOPIS', title: 'Co na tobě mám rád', detail: 'Pár osobních slov jen pro tebe.' },
+  9:  { kind: 'VÝBĚR', title: 'Hug · Kiss · Cuddle', detail: 'Malá dávka něhy podle tvé chuti.' },
+  10: { kind: 'VTIPNÝ DOPIS', title: 'Oficiální oznámení', detail: 'Vážné potvrzení jedné důležité věci.' },
+  11: { kind: 'VÝBĚR', title: 'Polibková zásilka', detail: 'Classic Kiss, Forehead Kiss nebo Surprise Kiss.' },
+  12: { kind: 'VÍKEND', title: 'Víkendové mazlení', detail: 'Long Hug, Cuddle nebo Extra Kiss.' },
+  13: { kind: 'DOPIS', title: 'Myslím na tebe', detail: 'Malé připomenutí, i když jste každý jinde.' },
+  14: { kind: 'VÝBĚR', title: 'Pondělní objetí', detail: 'Unlimited Cuddles, Sweet Kisses nebo Bear Hug.' },
+  15: { kind: 'DOPIS', title: 'Tvůj úsměv', detail: 'Vzkaz o jedné z tvých krásných maličkostí.' },
+  16: { kind: 'VÝBĚR', title: 'Dvojité objetí', detail: 'Double Hug, Three Kisses nebo Cuddle Plus.' },
+  17: { kind: 'DOPIS', title: 'Pár slov před víkendem', detail: 'Krátký dopis jen tak pro radost.' },
+  18: { kind: 'PEČENÍ', title: 'Christmas Baking', detail: 'Vybereš, co spolu upečete.' },
+  19: { kind: 'VÍKEND', title: 'Víkendová pusa', detail: 'Cuddle, Kiss nebo Warm Hug.' },
+  20: { kind: 'DOPIS', title: 'Vánoční vzkaz', detail: 'Trocha vánoční pohody a pusa na dálku.' },
+  21: { kind: 'VÝBĚR', title: 'Hug · Kiss · Cuddle', detail: 'Tři možnosti pro hezčí pondělí.' },
+  22: { kind: 'DOPIS', title: 'Maličkosti, kterých si vážím', detail: 'Vzkaz o tom, čeho si na tobě vážím.' },
+  23: { kind: 'DOPIS', title: 'One more sleep', detail: 'Poslední dopis před Štědrým dnem.' },
+  24: { kind: 'FINÁLE', title: 'Merry Christmas, Domii', detail: 'Závěrečný vánoční dopis jen pro tebe.' }
+};
 
 let state = loadState();
 let activeDay = null;
@@ -139,8 +169,23 @@ function renderCalendar() {
     button.type = 'button';
     button.className = `day-tile ${unlocked ? (opened ? 'opened' : 'available') : 'locked'} ${today ? 'current' : ''} ${entry.day === 1 || entry.day === 18 || entry.day === 24 ? 'special' : ''} ${deferred ? 'deferred' : ''}`;
     button.disabled = !unlocked;
-    button.setAttribute('aria-label', unlocked ? `Otevřít ${entry.day}. prosince: ${entry.title}` : `${entry.day}. prosince – zatím zamčeno`);
-    button.innerHTML = `<span class="house"><span class="house-roof"></span><span class="house-body"><span class="house-window left"></span><span class="house-window right"></span><span class="house-door"></span></span><span class="house-number">${String(entry.day).padStart(2,'0')}</span>${!unlocked ? '<span class="tile-lock">✦</span>' : ''}</span><span class="day-label">${unlocked ? (opened ? 'Otevřeno' : 'Otevřít') : 'Brzy'}</span>`;
+    const tileInfo = TILE_INFO[entry.day];
+    button.setAttribute('aria-label', unlocked
+      ? `Otevřít ${entry.day}. prosince: ${tileInfo.title}. ${tileInfo.detail}`
+      : `${entry.day}. prosince – ${tileInfo.title}. Zatím zamčeno.`);
+    button.innerHTML = `
+      <span class="house">
+        <span class="house-roof"></span>
+        <span class="house-body"><span class="house-window left"></span><span class="house-window right"></span><span class="house-door"></span></span>
+        <span class="house-number">${String(entry.day).padStart(2,'0')}</span>
+        ${!unlocked ? '<span class="tile-lock">✦</span>' : ''}
+      </span>
+      <span class="day-label">${unlocked ? (opened ? 'Otevřeno' : 'Otevřít') : 'Brzy'}</span>
+      <span class="tile-copy">
+        <span class="tile-kind">${escapeHTML(tileInfo.kind)}</span>
+        <strong class="tile-title">${escapeHTML(tileInfo.title)}</strong>
+        <span class="tile-description">${escapeHTML(tileInfo.detail)}</span>
+      </span>`;
     if (unlocked) button.addEventListener('click', () => openDay(entry.day));
     grid.appendChild(button);
   });
@@ -352,7 +397,12 @@ function bindEvents() {
 }
 function registerServiceWorker() {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Service worker registration failed:', error)));
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./service-worker.js', { updateViaCache: 'none' })
+        .then(registration => registration.update())
+        .catch(error => console.warn('Service worker registration failed:', error));
+    });
   }
 }
 function init() {
