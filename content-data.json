@@ -1,7 +1,100 @@
 {
   "version": 3,
-  "days": {},
-  "missMe": {},
-  "reasons": null,
-  "goodnight": null
+  "days": {
+    "1": {
+      "title": "Welcome, Domii 💕",
+      "subtitle": "A little Christmas world just for you",
+      "letter": "Ahoj Domii 💕\n\nChtěl jsem ti letos připravit něco trochu jiného. Malý vánoční svět, ve kterém na tebe každý den čeká něco milého.\n\nNěkdy to bude pár slov, jindy objetí nebo ******, které si můžeš schovat na den, kdy se zase uvidíme. Nemusíš nikam spěchat.\n\nPřeju ti krásný začátek prosince. Doufám, že ti tenhle malý dárek bude dělat radost. ❤️"
+    },
+    "3": {
+      "title": "Just a Little Reminder",
+      "subtitle": "A few words from me",
+      "letter": "Domii,\n\nJen jsem ti chtěl připomenout, že jsem opravdu rád, že se naše cesty potkaly. Líbí se mi, jak spolu dokážeme být, povídat si a smát se i úplným maličkostem.\n\nTěším se na další obyčejné chvíle, které budou díky tobě o něco hezčí. 💕"
+    },
+    "6": {
+      "title": "Thinking of You",
+      "subtitle": "A little Sunday letter",
+      "letter": "Ahoj Domii 💕\n\nPosílám ti malé nedělní připomenutí, že na tebe myslím, i když zrovna nejsme spolu. Doufám, že máš klidný den, můžeš si odpočinout a najdeš si chvilku jen pro sebe.\n\nAž se zase uvidíme, jedno opravdové objetí už na tebe čeká. ❤️"
+    },
+    "8": {
+      "title": "A Little Thing I Like",
+      "subtitle": "Something I wanted you to know",
+      "letter": "Domii,\n\nMám rád tvoji společnost a to, jak se vedle tebe cítím. Je příjemné mít někoho, s kým se můžu smát, povídat si a těšit se na další společné chvíle.\n\nJsem rád, že se pořád poznáváme, a těším se, co všechno nás ještě čeká. 💕"
+    },
+    "10": {
+      "title": "Official Announcement",
+      "subtitle": "A very important Christmas statement",
+      "letter": "OFICIÁLNÍ OZNÁMENÍ 💌\n\nPo důkladném a zcela nezávislém průzkumu bylo potvrzeno, že Domii je:\n\n• moc krásná,\n• skvělá společnost,\n• občas roztomile střelená,\n• a někdo, komu chci dělat radost.\n\nZávěrem se potvrzuje, že bych si ji vybral znovu.\n\nPodepsán: její osobní fanoušek. ❤️"
+    },
+    "13": {
+      "title": "Even When We Are Apart",
+      "subtitle": "A little note for your Sunday",
+      "letter": "Ahoj Domii,\n\nI když se zrovna nevidíme, neznamená to, že na tebe nemyslím. Někdy mi stačí vzpomenout si na něco, co jsme spolu zažili, a hned se usměju.\n\nDoufám, že máš hezkou neděli. Posílám ti jedno virtuální objetí a těším se, až se zase uvidíme. 💕"
+    },
+    "15": {
+      "title": "Your Smile",
+      "subtitle": "One of my favorite little things",
+      "letter": "Domii,\n\nMám rád tvůj úsměv. A ještě radši mám, když vím, že jsem k němu mohl aspoň trochu přispět.\n\nDoufám, že budeš mít dnes spoustu důvodů se usmívat. A kdyby náhodou ne, schovávám si pro tebe jedno pořádné objetí. 💕"
+    },
+    "17": {
+      "title": "Just a Little Note",
+      "subtitle": "A few words before the weekend",
+      "letter": "Moje milá Domii,\n\nChtěl jsem ti jen říct, že je mi s tebou hezky. Líbí se mi, že se pořád poznáváme a že spolu můžeme zažívat nové věci.\n\nDoufám, že si dnešek užiješ. A až se zase uvidíme, jedno objetí už mám připravené. ❤️"
+    },
+    "20": {
+      "title": "A Little Christmas Note",
+      "subtitle": "A warm Sunday letter",
+      "letter": "Domii 💕\n\nVánoce se pomalu blíží a já doufám, že si tenhle čas užíváš. Přeju ti pohodovou neděli, chvilku klidu a spoustu malých důvodů k radosti.\n\nJsem rád za čas, který spolu trávíme, a těším se na další společné chvíle. ❤️"
+    },
+    "22": {
+      "title": "Something I Appreciate",
+      "subtitle": "A little love letter",
+      "letter": "Domii,\n\nVážím si toho, jaká jsi, i všech těch malých věcí, které možná bereš jako samozřejmost. Mám radost, že spolu trávíme čas a že se můžeme postupně poznávat víc a víc.\n\nDěkuju za všechny hezké chvíle. A těším se na další. 💕"
+    },
+    "23": {
+      "title": "One More Sleep",
+      "subtitle": "A note before Christmas Eve",
+      "letter": "Ahoj Domii 💕\n\nZítra už je Štědrý den! Chtěl jsem ti před Vánoci ještě jednou říct, že jsem rád, že tě mám ve svém životě.\n\nPřeju ti krásný, klidný večer plný pohody. Užij si zítřek, světýlka a všechny malé vánoční radosti.\n\nPosílám ti velké objetí. ❤️"
+    },
+    "24": {
+      "title": "Merry Christmas, Domii",
+      "subtitle": "The sweetest little Christmas ending",
+      "letter": "Moje milá Domii 💕\n\nA jsme na konci našeho malého adventního dobrodružství. Doufám, že ti těchto 24 dní alespoň občas vykouzlilo úsměv na tváři. Přesně to jsem chtěl.\n\nChtěl jsem ti vytvořit něco malého, co ti každý den připomene, že na tebe myslím a že mi na tobě záleží.\n\nJsem rád, že se naše cesty potkaly. Těším se na všechny další chvíle, které nás čekají — na společný smích i obyčejné dny.\n\nVeselé Vánoce, Domii. Mám tě moc rád. ❤️"
+    }
+  },
+  "missMe": {
+    "title": "Open when you miss me 💌",
+    "subtitle": "A little piece of me, whenever you need it",
+    "letter": "Ahoj Domii 💕\n\nJestli čteš tenhle dopis, asi ti zrovna trochu chybím. Tak ti chci poslat jedno veliké objetí alespoň takhle na dálku.\n\nI když zrovna nejsme vedle sebe, myslím na tebe a těším se na chvíli, kdy tě zase uvidím. Nemusíš dělat vůbec nic — jen si připomeň, že je tu někdo, kdo je moc rád, že tě má.\n\nAž se uvidíme, to opravdové objetí si vyberu já. Nebo ty. 💕"
+  },
+  "reasons": [
+    "Protože se s tebou směju i úplným maličkostem.",
+    "Protože mi dokážeš zlepšit obyčejný den.",
+    "Protože mám rád tvůj úsměv.",
+    "Protože je mi s tebou jednoduše hezky.",
+    "Protože se těším, až tě zase uvidím.",
+    "Protože jsi právě ty — a to mi stačí.",
+    "Protože i obyčejná chvíle je s tebou trochu výjimečná.",
+    "Protože mám rád naše rozhovory.",
+    "Protože se vedle tebe cítím dobře.",
+    "Protože jsi moje oblíbená parťačka na mazlení.",
+    "Protože umíš být roztomilá, aniž by ses o to snažila.",
+    "Protože mi někdy stačí jen tvoje zpráva.",
+    "Protože se pořád těším, co nového spolu zažijeme.",
+    "Protože mám rád, jaká jsi.",
+    "Protože s tebou chci tvořit další malé vzpomínky.",
+    "Protože mi dělá radost, když se máš hezky.",
+    "Protože se s tebou nenudím.",
+    "Protože i když nejsme každý den spolu, pořád na tebe myslím."
+  ],
+  "goodnight": [
+    "Dobrou noc, Domii 💕 Doufám, že se ti bude krásně spát. Posílám jedno veliké objetí.",
+    "Ať se ti zdají ty nejsladší sny. Kdybych mohl, dal bych ti teď pusu na čelo. 🌙",
+    "Už zavři oči a odpočívej. Zítra je nový den a já ti přeju, ať je na tebe hodný. ❤️",
+    "Dobrou noc, moje milá. Děkuju, že jsi mi dnes zase vykouzlila úsměv, i kdyby jen v myšlenkách. ✨",
+    "Posílám ti jednu virtuální pusu, jedno dlouhé objetí a přání těch nejhezčích snů. 💋",
+    "Spi sladce, Domii. A nezapomeň, že někdo se těší na další chvíli s tebou. 💕",
+    "Dnešní den už můžeš pustit z hlavy. Teď už jen pohodlí, klid a krásné sny. 🌙",
+    "Kdybych teď mohl být vedle tebe, přitáhl bych si tě blíž a popřál ti dobrou noc. 🧸"
+  ]
 }
