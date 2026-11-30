@@ -1,6 +1,10 @@
-# Domii's Christmas – v3.1
+# Domii's Christmas – v3.3
 
 Osobní vánoční PWA pro Domii. Hosting je GitHub Pages, editovatelný obsah je v `content-data.json` a spravuje se přes `/admin` pomocí GitHub Contents API. Není potřeba Cloudflare Worker ani D1.
+
+## Zamčená okénka – bez spoilerů
+
+Dokud den není odemčený, jeho kartička ukazuje pouze očíslovaný domeček a ikonu zámku. Nezobrazuje název, kategorii, popis ani stavový text. Stejné chování platí i pro `/free-verze-test/`.
 
 ## Co je v projektu
 

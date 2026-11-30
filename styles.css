@@ -91,7 +91,7 @@ h1, h2, h3, p { margin-top: 0; }
 .house-window.left { left: 8px; }.house-window.right { right: 8px; }
 .house-door { position: absolute; left: 20px; bottom: 0; width: 10px; height: 19px; border-radius: 5px 5px 0 0; background: #765044; }
 .house-number { position: absolute; z-index: 3; right: -1px; top: -1px; display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid rgba(235,219,190,.45); border-radius: 50%; color: #fff6e8; background: #315b46; font-size: 9px; font-weight: 750; box-shadow: 0 3px 9px rgba(0,0,0,.16); }
-.tile-lock { position: absolute; z-index: 4; left: 0; top: 1px; color: #d9c7a6; font-size: 12px; }
+.tile-lock { position: absolute; z-index: 4; left: -2px; top: -2px; color: #f0dfc0; font-size: 13px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
 .day-label { min-height: 13px; color: #e8cc94; font-size: 9px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
 .tile-copy { display: grid; gap: 4px; width: 100%; justify-items: center; }
 .tile-kind { color: #d2b981; font-size: 8px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
@@ -133,8 +133,7 @@ h1, h2, h3, p { margin-top: 0; }
 
 
 /* Locked advent houses reveal only their date, never the surprise content. */
-.day-tile.locked { min-height: 145px; background: rgba(255,255,255,.022); border-color: rgba(255,255,255,.025); }
+.day-tile.locked { min-height: 145px; justify-content: center; gap: 0; background: rgba(255,255,255,.022); border-color: rgba(255,255,255,.025); }
 .day-tile.locked .house-body { filter: saturate(.72); }
 .day-tile.locked .house-window { background: #777d70; box-shadow: none; }
-.locked-hint { display: block; max-width: 16ch; color: rgba(237,232,215,.48); font: italic 10px/1.35 Georgia, "Times New Roman", serif; }
-@media (max-width: 560px) { .day-tile.locked { min-height: 132px; } .locked-hint { font-size: 9px; } }
+@media (max-width: 560px) { .day-tile.locked { min-height: 132px; } }

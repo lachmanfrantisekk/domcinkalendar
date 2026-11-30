@@ -148,7 +148,7 @@ function renderCalendar() {
         <span class="house-roof"></span>
         <span class="house-body"><span class="house-window left"></span><span class="house-window right"></span><span class="house-door"></span></span>
         <span class="house-number">${String(entry.day).padStart(2, '0')}</span>
-        ${!unlocked ? '<span class="tile-lock">✦</span>' : ''}
+        ${!unlocked ? '<span class="tile-lock" aria-hidden="true">🔒</span>' : ''}
       </span>`;
 
     if (unlocked) {
@@ -158,9 +158,9 @@ function renderCalendar() {
         <span class="tile-copy"><span class="tile-kind">${typeLabel(entry)}</span><strong class="tile-title">${escapeHTML(entry.title)}</strong><span class="tile-description">${escapeHTML(entry.tileDetail || entry.subtitle || '')}</span></span>`;
       tile.addEventListener('click', () => openDay(entry.day));
     } else {
-      tile.innerHTML = `${houseMarkup}
-        <span class="day-label">Zamčeno</span>
-        <span class="locked-hint">Malé překvapení čeká</span>`;
+      // Zamčené okénko zobrazuje výhradně domeček, číslo dne a zámek.
+      // Nevykreslujeme žádný další text, kategorii, název ani popis.
+      tile.innerHTML = houseMarkup;
     }
 
     grid.appendChild(tile);
