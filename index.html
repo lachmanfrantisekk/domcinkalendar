@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183d30">
+  <meta name="description" content="Malý vánoční svět plný překvapení, dopisů a maličkostí pro Domii.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Domii's Christmas">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="public/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="public/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Domii's Christmas 💕</title>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div id="snow" class="snow-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Domii's Christmas – začátek">
+      <span class="brand-mark">♡</span>
+      <span class="brand-copy"><strong>Domii's Christmas</strong><small>made with love, just for you</small></span>
+    </a>
+    <div class="top-actions">
+      <button id="snowToggle" class="icon-button" type="button" aria-label="Zapnout nebo vypnout sněžení" title="Sněžení">
+        <span id="snowIcon">❄</span>
+      </button>
+      <button id="installButton" class="install-button" type="button" hidden><span>↥</span> Přidat na plochu</button>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="intro-section">
+      <div class="eyebrow"><span class="eyebrow-star">✦</span> DECEMBER 2026 <span class="eyebrow-star">✦</span></div>
+      <h1>A little Christmas<br><em>world for you.</em></h1>
+      <p class="intro-copy">Každý den jedno malé překvapení.<br>Všechno jen pro tebe, Domii. <span>💕</span></p>
+      <div class="date-pill"><span class="date-dot"></span><span id="todayLabel">Připraveno na kouzelný prosinec</span></div>
+    </section>
+
+    <section class="village-card" aria-label="Adventní vesnička">
+      <div class="village-sky" aria-hidden="true">
+        <span class="moon"></span><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">✦</span>
+        <span class="cloud cloud-a"></span><span class="cloud cloud-b"></span>
+      </div>
+      <div class="village-heading">
+        <div><span class="mini-label">YOUR LITTLE ADVENT</span><h2>Vánoční vesnička</h2></div>
+        <div class="progress-note"><strong id="progressCount">0 / 24</strong><span>otevřených dní</span></div>
+      </div>
+      <div class="village-landscape" aria-hidden="true">
+        <div class="pine pine-left"><i></i><i></i><i></i></div>
+        <div class="pine pine-right"><i></i><i></i><i></i></div>
+        <div class="far-hill hill-one"></div><div class="far-hill hill-two"></div>
+        <div class="path-ribbon"></div>
+      </div>
+      <div id="calendarGrid" class="calendar-grid" aria-label="24 adventních okének"></div>
+      <div class="village-footer"><span>❄</span> A little bit of magic, every day <span>❄</span></div>
+    </section>
+
+    <section id="mailboxSection" class="mailbox-section" hidden>
+      <div class="section-heading">
+        <div><span class="mini-label">WAITING FOR THE RIGHT MOMENT</span><h2>Vánoční pošta</h2></div>
+        <span id="mailCount" class="mail-count">0</span>
+      </div>
+      <p class="section-description">Překvapení, která sis schovala na později. Nikam nespěchají. 💕</p>
+      <div id="mailboxList" class="mailbox-list"></div>
+    </section>
+
+    <section class="little-note">
+      <span class="note-sparkle">✧</span>
+      <p>Ne všechno musí být hned. Některé krásné chvíle si můžeme nechat na ten správný den.</p>
+      <span class="note-signature">with love, F. ♡</span>
+    </section>
+
+    <footer class="footer"><span>Made with</span> <span class="footer-heart">♥</span> <span>for Domii</span><span class="footer-year">· Christmas 2026</span></footer>
+  </main>
+
+  <div id="dayModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" aria-label="Zavřít">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+
+  <div id="postponeModal" class="modal modal-small" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-panel postpone-panel" role="dialog" aria-modal="true" aria-labelledby="postponeTitle">
+      <button class="modal-close" type="button" aria-label="Zavřít">×</button>
+      <div class="postpone-icon">✉</div>
+      <span class="mini-label">SAVE A LITTLE MAGIC</span>
+      <h2 id="postponeTitle">Necháme si to na později?</h2>
+      <p class="postpone-copy">Tvoje překvapení bezpečně uložíme do vánoční pošty. Vyber den, kdy se ti bude hodit.</p>
+      <div class="postpone-actions">
+        <button id="postponeMonday" class="button button-primary" type="button">Přesunout na pondělí <span>→</span></button>
+        <label class="date-choice">Nebo vyber jiný den
+          <input id="postponeDate" type="date" min="2026-12-01" max="2026-12-24">
+        </label>
+        <button id="confirmCustomDate" class="button button-soft" type="button" disabled>Uložit na vybraný den</button>
+      </div>
+      <p class="tiny-reassurance">Nic se neztratí. Až přijde správný čas, bude tu na tebe čekat. 💕</p>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
