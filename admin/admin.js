@@ -44,7 +44,15 @@ function githubHeaders() {
   };
 }
 async function githubRequest(path, options = {}) {
-  const response = await fetch(`${API_ROOT}${path}`, { ...options, headers: { ...githubHeaders(), ...(options.headers || {}) } });
+  const response = await fetch(`${API_ROOT}${path}`, {
+  ...options,
+  cache: 'no-store',
+  headers: {
+    ...githubHeaders(),
+    'Cache-Control': 'no-cache',
+    ...(options.headers || {})
+  }
+});
   let body = null;
   try { body = await response.json(); } catch { /* no JSON response */ }
   if (!response.ok) {
