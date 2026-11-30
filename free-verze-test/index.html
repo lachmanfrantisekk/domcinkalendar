@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183d30">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Bezplatná ukázková verze cozy vánočního adventního kalendáře.">
+  <title>Vánoční kalendář – Free test edition</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">♡</span><span><strong>Christmas Calendar</strong><small>FREE TEST EDITION</small></span></a>
+    <a class="back-link" href="../">Osobní kalendář <span>↗</span></a>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero">
+      <span class="eyebrow">A LITTLE GIFT FOR DECEMBER</span>
+      <h1>Vánoční kalendář<br><em>pro někoho milého.</em></h1>
+      <p>24 malých překvapení, pár milých slov a trochu vánoční pohody.</p>
+      <div class="name-editor">
+        <label for="recipientName">Komu kalendář věnuješ?</label>
+        <div class="name-row"><input id="recipientName" maxlength="32" placeholder="Např. moje láska"><button id="saveName" type="button">Uložit jméno</button></div>
+        <small>Jméno se ukládá jen v tomto prohlížeči.</small>
+      </div>
+      <div class="test-note">Neutrální ukázka bez osobních vzkazů a administrace. <a href="?preview=1">Odemknout všech 24 dní pro test</a>.</div>
+    </section>
+
+    <section class="village">
+      <div class="village-head"><div><span class="eyebrow">YOUR LITTLE ADVENT</span><h2>Vánoční vesnička</h2></div><div class="progress"><strong id="progress">0 / 24</strong><span>otevřených dní</span></div></div>
+      <div class="grid" id="calendarGrid" aria-label="24 adventních okének"></div>
+      <p class="village-foot">✧ A little bit of magic, every day ✧</p>
+    </section>
+
+    <section class="mailbox" id="mailbox" hidden>
+      <div class="section-title"><div><span class="eyebrow">WAITING FOR THE RIGHT MOMENT</span><h2>Vánoční pošta</h2></div><span class="count" id="mailCount">0</span></div>
+      <div id="mailList" class="mail-list"></div>
+    </section>
+
+    <section class="extras">
+      <div class="section-title"><div><span class="eyebrow">LITTLE EXTRA MOMENTS</span><h2>Malé radosti</h2></div></div>
+      <div class="extra-grid">
+        <button class="extra-card" id="missButton" type="button"><span class="extra-art envelope">✉</span><strong>Open when you miss someone</strong><small>Krátký dopis pro chvíle, kdy někdo chybí.</small></button>
+        <button class="extra-card" id="reasonButton" type="button"><span class="extra-art jar">♡</span><strong>A Jar Full of Reasons</strong><small>Vytáhni si jeden milý důvod.</small></button>
+        <button class="extra-card" id="nightButton" type="button"><span class="extra-art moon">☾</span><strong>Goodnight wishes</strong><small>Malý vzkaz před spaním.</small></button>
+      </div>
+      <p id="extraResult" class="extra-result" hidden aria-live="polite"></p>
+    </section>
+
+    <footer>Made with <span>♥</span> for someone special · Free test edition</footer>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" type="button" aria-label="Zavřít">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

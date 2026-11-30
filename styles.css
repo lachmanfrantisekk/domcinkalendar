@@ -130,3 +130,11 @@ h1, h2, h3, p { margin-top: 0; }
 /* The drawn paper sits below the jar copy so it never covers the action button. */
 .jar-card { flex-wrap: wrap; }
 .jar-card .reason-paper { position: relative; inset: auto; flex: 1 0 100%; margin-top: 5px; }
+
+
+/* Locked advent houses reveal only their date, never the surprise content. */
+.day-tile.locked { min-height: 145px; background: rgba(255,255,255,.022); border-color: rgba(255,255,255,.025); }
+.day-tile.locked .house-body { filter: saturate(.72); }
+.day-tile.locked .house-window { background: #777d70; box-shadow: none; }
+.locked-hint { display: block; max-width: 16ch; color: rgba(237,232,215,.48); font: italic 10px/1.35 Georgia, "Times New Roman", serif; }
+@media (max-width: 560px) { .day-tile.locked { min-height: 132px; } .locked-hint { font-size: 9px; } }

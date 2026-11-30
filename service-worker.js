@@ -1,4 +1,4 @@
-const CACHE_NAME = 'domii-christmas-v3-1';
+const CACHE_NAME = 'domii-christmas-v3-2';
 const APP_FILES = [
   './',
   './index.html',
@@ -14,7 +14,11 @@ const APP_FILES = [
   './admin/admin.js',
   './public/icons/icon.svg',
   './public/icons/icon-192.png',
-  './public/icons/icon-512.png'
+  './public/icons/icon-512.png',
+  './free-verze-test/',
+  './free-verze-test/index.html',
+  './free-verze-test/styles.css',
+  './free-verze-test/app.js'
 ];
 
 self.addEventListener('install', event => {

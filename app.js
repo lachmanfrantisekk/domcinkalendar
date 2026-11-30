@@ -122,21 +122,47 @@ function renderCalendar() {
   const grid = document.getElementById('calendarGrid');
   grid.innerHTML = '';
   document.getElementById('progressCount').textContent = `${state.openedDays.length} / 24`;
+
   DAYS.forEach(entry => {
     const unlocked = isUnlocked(entry.day);
     const opened = state.openedDays.includes(entry.day);
     const deferred = state.deferred.some(item => item.day === entry.day && !item.completed);
+    const isSpecialDay = [1, 11, 18, 24].includes(entry.day);
     const tile = document.createElement('button');
     tile.type = 'button';
-    tile.className = `day-tile ${unlocked ? (opened ? 'opened' : 'available') : 'locked'} ${entry.day === 1 || entry.day === 11 || entry.day === 18 || entry.day === 24 ? 'special' : ''} ${deferred ? 'deferred' : ''}`;
+    tile.className = `day-tile ${unlocked ? (opened ? 'opened' : 'available') : 'locked'} ${unlocked && isSpecialDay ? 'special' : ''} ${unlocked && deferred ? 'deferred' : ''}`;
     tile.disabled = !unlocked;
-    tile.setAttribute('aria-label', unlocked ? `Otevřít ${entry.day}. prosince: ${entry.title}. ${entry.tileDetail}` : `${entry.day}. prosince – ${entry.title}. Zatím zamčeno.`);
-    const miniState = deferred ? 'Ve vánoční poště' : opened ? 'Otevřeno' : unlocked ? 'Otevřít' : 'Brzy';
-    tile.innerHTML = `
-      <span class="house" aria-hidden="true"><span class="house-roof"></span><span class="house-body"><span class="house-window left"></span><span class="house-window right"></span><span class="house-door"></span></span><span class="house-number">${String(entry.day).padStart(2, '0')}</span>${!unlocked ? '<span class="tile-lock">✦</span>' : ''}</span>
-      <span class="day-label">${miniState}</span>
-      <span class="tile-copy"><span class="tile-kind">${typeLabel(entry)}</span><strong class="tile-title">${escapeHTML(entry.title)}</strong><span class="tile-description">${escapeHTML(entry.tileDetail || entry.subtitle || '')}</span></span>`;
-    if (unlocked) tile.addEventListener('click', () => openDay(entry.day));
+    tile.dataset.day = String(entry.day);
+
+    // Zamčená okénka záměrně nevykreslují typ, název, ikonu ani popis obsahu.
+    // V DOM se zobrazí pouze číslo dne a neutrální informace o zamčení.
+    tile.setAttribute(
+      'aria-label',
+      unlocked
+        ? `Otevřít ${entry.day}. prosince: ${entry.title}. ${entry.tileDetail || ''}`
+        : `${entry.day}. prosince – zamčeno. Obsah se ukáže až po odemčení.`
+    );
+
+    const houseMarkup = `
+      <span class="house" aria-hidden="true">
+        <span class="house-roof"></span>
+        <span class="house-body"><span class="house-window left"></span><span class="house-window right"></span><span class="house-door"></span></span>
+        <span class="house-number">${String(entry.day).padStart(2, '0')}</span>
+        ${!unlocked ? '<span class="tile-lock">✦</span>' : ''}
+      </span>`;
+
+    if (unlocked) {
+      const miniState = deferred ? 'Ve vánoční poště' : opened ? 'Otevřeno' : 'Otevřít';
+      tile.innerHTML = `${houseMarkup}
+        <span class="day-label">${miniState}</span>
+        <span class="tile-copy"><span class="tile-kind">${typeLabel(entry)}</span><strong class="tile-title">${escapeHTML(entry.title)}</strong><span class="tile-description">${escapeHTML(entry.tileDetail || entry.subtitle || '')}</span></span>`;
+      tile.addEventListener('click', () => openDay(entry.day));
+    } else {
+      tile.innerHTML = `${houseMarkup}
+        <span class="day-label">Zamčeno</span>
+        <span class="locked-hint">Malé překvapení čeká</span>`;
+    }
+
     grid.appendChild(tile);
   });
 }

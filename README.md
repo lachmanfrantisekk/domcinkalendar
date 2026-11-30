@@ -68,3 +68,12 @@ Potom otevři `http://localhost:8000/?preview=1`.
 - Úpravy v administraci vyžadují internet a GitHub token.
 - PWA ukládá statické soubory do cache. `content-data.json` se načítá network-first, aby se nové úpravy po připojení dostaly do aplikace.
 - Lokální postup se nesynchronizuje mezi různými zařízeními.
+
+## Zamčená okénka a free test verze
+
+- Zamčené domečky zobrazují pouze číslo dne, stav „Zamčeno“ a neutrální text. Název, typ, ikona a popis překvapení se vykreslí až po odemčení.
+- `/free-verze-test/` je samostatná neutrální bezplatná ukázka. Nepoužívá osobní obsah Domii, administrační soubory ani její lokální úložiště. Jméno a postup v ukázce se ukládají jen v daném prohlížeči.
+- Pro odemčení všech dní v ukázce lze použít `/free-verze-test/?preview=1`.
+- Bezplatná ukázka je statická a neobsahuje administraci ani synchronizaci mezi zařízeními.
+
+Poznámka: Vzhledem k tomu, že GitHub Pages je statický veřejný hosting, texty v souborech `calendar-data.js` a `content-data.json` lze technicky najít ve zdrojových souborech i před odemčením. Tato změna skryje obsah v uživatelském rozhraní, nejde však o serverové zabezpečení obsahu.
