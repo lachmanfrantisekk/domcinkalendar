@@ -39,12 +39,24 @@ function showPanel(panel) {
 function githubHeaders() {
   return {
     'Accept': 'application/vnd.github+json',
-    'Authorization': `Bearer ${githubToken}`,
-    'X-GitHub-Api-Version': '2022-11-28'
+    'Authorization': `Bearer ${githubToken}`
   };
 }
 async function githubRequest(path, options = {}) {
-  const response = await fetch(`${API_ROOT}${path}`, { ...options, headers: { ...githubHeaders(), ...(options.headers || {}) } });
+  let response;
+  try {
+    response = await fetch(`${API_ROOT}${path}`, {
+      ...options,
+      cache: 'no-store',
+      headers: { ...githubHeaders(), ...(options.headers || {}) }
+    });
+  } catch (error) {
+    // GitHub's documented browser CORS allow-list includes Authorization and
+    // Content-Type, but not X-GitHub-Api-Version. Do not send that extra header.
+    // A rejected browser preflight otherwise surfaces only as "Failed to fetch".
+    const detail = error?.message ? ` (${error.message})` : '';
+    throw new Error(`Prohlížeč nedokázal navázat spojení s GitHub API. Zkontroluj rozšíření, VPN nebo síťové filtrování${detail}.`);
+  }
   let body = null;
   try { body = await response.json(); } catch { /* no JSON response */ }
   if (!response.ok) {

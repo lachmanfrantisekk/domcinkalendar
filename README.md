@@ -1,4 +1,4 @@
-# Domii's Christmas – v3.3
+# Domii's Christmas – v3.4
 
 Osobní vánoční PWA pro Domii. Hosting je GitHub Pages, editovatelný obsah je v `content-data.json` a spravuje se přes `/admin` pomocí GitHub Contents API. Není potřeba Cloudflare Worker ani D1.
 
@@ -81,3 +81,10 @@ Potom otevři `http://localhost:8000/?preview=1`.
 - Bezplatná ukázka je statická a neobsahuje administraci ani synchronizaci mezi zařízeními.
 
 Poznámka: Vzhledem k tomu, že GitHub Pages je statický veřejný hosting, texty v souborech `calendar-data.js` a `content-data.json` lze technicky najít ve zdrojových souborech i před odemčením. Tato změna skryje obsah v uživatelském rozhraní, nejde však o serverové zabezpečení obsahu.
+
+
+## Oprava administrace v3.4
+
+- GitHub REST API požadavek z prohlížeče už neposílá hlavičku `X-GitHub-Api-Version`. GitHub ve své dokumentaci CORS uvádí povolené hlavičky `Authorization` a `Content-Type`, nikoliv tuto doplňkovou hlavičku; její přítomnost mohla způsobit zamítnutí CORS preflightu a chybu `Failed to fetch`.
+- GitHub API požadavky používají `cache: no-store`, aby se nevracely zastaralé odpovědi.
+- Service Worker má novou cache verzi `domii-christmas-v3-4`.
