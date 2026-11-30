@@ -51,9 +51,8 @@ async function githubRequest(path, options = {}) {
       headers: { ...githubHeaders(), ...(options.headers || {}) }
     });
   } catch (error) {
-    // GitHub's documented browser CORS allow-list includes Authorization and
-    // Content-Type, but not X-GitHub-Api-Version. Do not send that extra header.
-    // A rejected browser preflight otherwise surfaces only as "Failed to fetch".
+    // Keep request headers within GitHub's documented CORS allow-list. The
+    // API-Version header is intentionally omitted from browser requests.
     const detail = error?.message ? ` (${error.message})` : '';
     throw new Error(`Prohlížeč nedokázal navázat spojení s GitHub API. Zkontroluj rozšíření, VPN nebo síťové filtrování${detail}.`);
   }
