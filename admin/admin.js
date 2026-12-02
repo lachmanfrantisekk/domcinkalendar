@@ -43,6 +43,7 @@ function githubHeaders() {
   };
 }
 async function githubRequest(path, options = {}) {
+<<<<<<< HEAD
   let response;
   try {
     response = await fetch(`${API_ROOT}${path}`, {
@@ -56,6 +57,17 @@ async function githubRequest(path, options = {}) {
     const detail = error?.message ? ` (${error.message})` : '';
     throw new Error(`Prohlížeč nedokázal navázat spojení s GitHub API. Zkontroluj rozšíření, VPN nebo síťové filtrování${detail}.`);
   }
+=======
+  const response = await fetch(`${API_ROOT}${path}`, {
+  ...options,
+  cache: 'no-store',
+  headers: {
+    ...githubHeaders(),
+    'Cache-Control': 'no-cache',
+    ...(options.headers || {})
+  }
+});
+>>>>>>> ce46a4c89f9adf2a4829fc8045ba3b1320314808
   let body = null;
   try { body = await response.json(); } catch { /* no JSON response */ }
   if (!response.ok) {
