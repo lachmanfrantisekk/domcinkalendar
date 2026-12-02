@@ -4,74 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183d30">
-  <title>Domii's Christmas · Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <title>Domii's Christmas · Administrace</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <main class="admin-shell">
     <header class="admin-header">
-      <a class="admin-brand" href="../"><span class="brand-symbol">♡</span><span><strong>Domii's Christmas</strong><small>little things, lovingly arranged</small></span></a>
+      <a class="admin-brand" href="../"><span class="brand-symbol">♡</span><span><strong>Domii's Christmas</strong><small>jednoduchá správa kalendáře</small></span></a>
       <a class="back-link" href="../">← Zpět na kalendář</a>
     </header>
 
-    <section id="loginPanel" class="login-card">
-      <div class="login-emblem">✉</div>
-      <span class="eyebrow">A LITTLE PRIVATE CORNER</span>
-      <h1>Welcome back, Fanda.</h1>
-      <p class="muted">Přihlas se a připrav Domii další malé překvapení.</p>
-      <form id="loginForm" class="stack">
-        <label>Username<input id="username" name="username" autocomplete="username" required placeholder="fanda"></label>
-        <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
-        <p id="loginError" class="error" role="alert" hidden>Nesprávné přihlašovací údaje.</p>
-        <button class="primary-button" type="submit">Přihlásit se <span>→</span></button>
-      </form>
-      <p class="small-note">Jednoduchá vstupní brána pro osobní projekt. Repozitář je veřejný, proto přihlašovací údaje nejsou skutečným zabezpečením.</p>
+    <section id="passwordPanel" class="login-card">
+      <div class="login-emblem">♡</div>
+      <div class="section-kicker">SOUKROMÁ SPRÁVA OBSAHU</div>
+      <h1>Vítej zpátky 💕</h1>
+      <p class="muted">Nejdřív zadej heslo do administrace.</p>
+      <label>Heslo<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Tvoje heslo"></label>
+      <button id="loginAdmin" class="primary-button" type="button">Otevřít administraci <span>→</span></button>
+      <p id="passwordStatus" class="status-line" role="status" aria-live="polite"></p>
     </section>
 
     <section id="tokenPanel" class="token-card" hidden>
-      <div class="section-kicker">GITHUB CONNECTION</div>
-      <h1>Propoj svůj GitHub</h1>
-      <p class="muted">Administrace ukládá změny přímo do souboru <code>content-data.json</code> v repozitáři <strong>domcinkalendar</strong>. K zápisu potřebuje krátkodobě dostupný GitHub token.</p>
-      <label>Fine-grained Personal Access Token<input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-      <div class="token-help"><strong>Potřebná oprávnění:</strong><ol><li>Resource owner: tvůj GitHub účet</li><li>Repository access: pouze <code>domcinkalendar</code></li><li>Repository permissions → Contents: <strong>Read and write</strong></li></ol><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Vytvořit fine-grained token na GitHubu ↗</a></div>
-      <button id="connectGithub" class="primary-button" type="button">Připojit GitHub <span>→</span></button>
-      <p id="tokenStatus" class="status-line" role="status"></p>
-      <button id="logoutFromToken" class="quiet-button" type="button">Odhlásit se</button>
+      <div class="login-emblem">♡</div>
+      <div class="section-kicker">SOUKROMÁ SPRÁVA OBSAHU</div>
+      <h1>Připoj svůj GitHub</h1>
+      <p class="muted">Po připojení můžeš upravovat všech 24 okének, večerní vzkazy i Jar Full of Reasons. Změny se uloží přímo do repozitáře <strong>domcinkalendar</strong>.</p>
+      <label>GitHub token<input id="githubToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="tokenHelp"></label>
+      <div class="token-help" id="tokenHelp">
+        <strong>Jak token nastavit (stačí jednou):</strong>
+        <ol>
+          <li>Vytvoř <strong>Fine-grained personal access token</strong>.</li>
+          <li>Vyber pouze repozitář <code>domcinkalendar</code>.</li>
+          <li>U oprávnění <strong>Contents</strong> nastav <strong>Read and write</strong>.</li>
+        </ol>
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Vytvořit token na GitHubu ↗</a>
+      </div>
+      <button id="connectGithub" class="primary-button" type="button">Připojit a otevřít administraci <span>→</span></button>
+      <p id="tokenStatus" class="status-line" role="status" aria-live="polite"></p>
+      <p class="small-note">Token se neukládá do projektu ani do GitHubu. Zůstává pouze v aktuální relaci tohoto prohlížeče.</p>
     </section>
 
     <section id="dashboard" hidden>
       <div class="dashboard-heading">
-        <div><span class="eyebrow">YOUR LITTLE CONTROL ROOM</span><h1>Admin studio <span>💕</span></h1><p class="muted" id="githubIdentity">Připojeno ke GitHubu.</p></div>
-        <button id="logoutButton" class="quiet-button" type="button">Odhlásit</button>
+        <div><span class="eyebrow">TVŮJ VÁNOČNÍ KALENDÁŘ</span><h1>Administrace <span>💕</span></h1><p class="muted" id="githubIdentity">Připojeno ke GitHubu.</p></div>
+        <div class="admin-heading-actions">
+          <a class="secondary-button" href="../?preview=1" target="_blank" rel="noopener">Náhled všech 24 dní ↗</a>
+          <a class="secondary-button" href="../free-verze-test/?preview=1" target="_blank" rel="noopener">Testovací verze ↗</a>
+          <button id="logoutButton" class="quiet-button" type="button">Odpojit GitHub</button>
+        </div>
       </div>
-      <div class="save-bar"><span id="saveStatus">Změny se zatím neukládají automaticky.</span><button id="saveAll" class="primary-button" type="button">Uložit na GitHub <span>↑</span></button></div>
+
+      <div class="save-bar">
+        <span id="saveStatus" role="status" aria-live="polite">Všechny změny jsou uložené.</span>
+        <button id="saveAll" class="primary-button" type="button" disabled>Uložit změny <span>↑</span></button>
+      </div>
+
       <div class="admin-layout">
         <nav class="admin-nav" aria-label="Sekce administrace">
-          <button class="nav-item active" data-view="letters" type="button">💌 <span>Adventní vzkazy</span></button>
-          <button class="nav-item" data-view="missme" type="button">✉ <span>Open when you miss me</span></button>
-          <button class="nav-item" data-view="reasons" type="button">❤️ <span>Jar Full of Reasons</span></button>
-          <button class="nav-item" data-view="goodnight" type="button">🌙 <span>Goodnight, Domii</span></button>
+          <button class="nav-item active" data-view="calendar" type="button">🎄 <span>24 adventních dní</span></button>
+          <button class="nav-item" data-view="missme" type="button">💌 <span>Dopis pro chvíle, kdy chybím</span></button>
+          <button class="nav-item" data-view="reasons" type="button">❤️ <span>Důvody, proč ji mám rád</span></button>
+          <button class="nav-item" data-view="goodnight" type="button">🌙 <span>Vzkazy na dobrou noc</span></button>
         </nav>
+
         <div class="editor-area">
-          <section id="view-letters" class="editor-view active">
-            <div class="view-heading"><div><span class="section-kicker">DECEMBER · 2026</span><h2>Adventní vzkazy</h2><p class="muted">Upravuj texty v budoucích dopisových okénkách. Už proběhlé dny zůstávají uzamčené.</p></div></div>
+          <section id="view-calendar" class="editor-view active">
+            <div class="view-heading"><span class="section-kicker">1.–24. PROSINCE 2026</span><h2>Adventní okénka</h2><p class="muted">Vyber den a uprav jeho text. Uložením se změny projeví na hlavním webu po aktualizaci stránky.</p></div>
             <div id="letterEditors" class="letter-editors"></div>
           </section>
           <section id="view-missme" class="editor-view">
-            <div class="view-heading"><span class="section-kicker">A LETTER FOR ANY MOMENT</span><h2>Open when you miss me 💌</h2><p class="muted">Dopis, ke kterému se Domii může vracet kdykoliv.</p></div>
+            <div class="view-heading"><span class="section-kicker">KDYKOLIV BĚHEM ROKU</span><h2>Open when you miss me 💌</h2><p class="muted">Osobní dopis, který si Domii může otevřít kdykoliv.</p></div>
             <div class="form-card stack"><label>Nadpis<input id="missTitle" type="text"></label><label>Krátký podnadpis<input id="missSubtitle" type="text"></label><label>Text dopisu<textarea id="missLetter" rows="12"></textarea></label><div class="preview-box"><span class="section-kicker">NÁHLED</span><h3 id="missPreviewTitle"></h3><p id="missPreviewText"></p></div></div>
           </section>
           <section id="view-reasons" class="editor-view">
-            <div class="view-heading"><span class="section-kicker">TINY NOTES, BIG FEELING</span><h2>A Jar Full of Reasons ❤️</h2><p class="muted">Každý lísteček se vytáhne jednou, než začne další kolo.</p></div>
-            <div id="reasonEditors" class="item-editors"></div><button id="addReason" class="secondary-button" type="button">+ Přidat další důvod</button>
+            <div class="view-heading"><span class="section-kicker">MALÉ DŮVODY, VELKÁ RADOST</span><h2>Jar Full of Reasons ❤️</h2><p class="muted">Lístky se postupně vytahují. Přidej, uprav nebo odeber jednotlivé důvody.</p></div>
+            <div id="reasonEditors" class="item-editors"></div><button id="addReason" class="secondary-button" type="button">+ Přidat důvod</button>
           </section>
           <section id="view-goodnight" class="editor-view">
-            <div class="view-heading"><span class="section-kicker">SWEET DREAMS</span><h2>Goodnight, Domii 🌙</h2><p class="muted">Krátké večerní zprávy. Každý den se zobrazí jedna a během dne se nemění.</p></div>
+            <div class="view-heading"><span class="section-kicker">NA KAŽDÝ VEČER</span><h2>Goodnight, Domii 🌙</h2><p class="muted">Každý den se zobrazí jeden vzkaz. Během stejného dne se nemění.</p></div>
             <div id="goodnightEditors" class="item-editors"></div><button id="addGoodnight" class="secondary-button" type="button">+ Přidat večerní vzkaz</button>
           </section>
         </div>
       </div>
-      <p class="admin-footnote">Uložením vytvoříš commit do větve <code>main</code>. GitHub Pages potom změny automaticky publikuje. Heslo vstupní brány je v tomto veřejném repozitáři čitelné; GitHub token se ukládá pouze do session tohoto prohlížeče.</p>
+      <p class="admin-footnote">Změny se ukládají do souboru <code>content-data.json</code>. Před uložením se kontroluje, zda soubor mezitím nezměnil někdo jiný — cizí změny se nikdy tiše nepřepíšou.</p>
     </section>
   </main>
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>

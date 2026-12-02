@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-const CACHE_NAME = 'domii-christmas-v3-5';
-=======
-const CACHE_NAME = 'domii-christmas-v3-4';
->>>>>>> ce46a4c89f9adf2a4829fc8045ba3b1320314808
+const CACHE_NAME = 'domii-christmas-v3-6';
 const APP_FILES = [
   './',
   './index.html',

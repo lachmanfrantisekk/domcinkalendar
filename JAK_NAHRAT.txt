@@ -1,0 +1,24 @@
+DOMII'S CHRISTMAS – AKTUALIZACE v3.6
+
+1. V GitHub Desktop otevři Repository → Show in Explorer.
+2. ZIP rozbal do samostatné složky.
+3. Zkopíruj OBSAH složky domcinkalendar-v3-6 do kořene svého repozitáře domcinkalendar.
+4. Pokud se Windows zeptá na nahrazení souborů, potvrď nahrazení běžných souborů.
+5. DŮLEŽITÉ: Nepřepisuj svůj stávající content-data.json. ZIP ho záměrně neobsahuje, aby se neztratily texty uložené v administraci. Soubor content-data.example.json je pouze čistá šablona pro případ, že content-data.json v repozitáři vůbec chybí.
+6. Nikdy nemaž složku .git.
+7. V GitHub Desktop zkontroluj změny, commitni je a klikni na Push origin.
+8. Po dokončení GitHub Pages deploymentu otevři web a stiskni Ctrl + Shift + R.
+
+ADMINISTRACE:
+- Otevři /admin/.
+- Nejdřív se přihlásíš jednoduchým heslem: uživatelské jméno není potřeba, heslo je domcasbf.
+- Potom se připojí GitHub tokenem (Fine-grained token, pouze repozitář domcinkalendar, Contents: Read and write), aby mohla administrace ukládat změny.
+- Upravíš všech 24 dní, dopisy, možnosti, Jar Full of Reasons ❤️ i Goodnight, Domii 🌙. U obou seznamů můžeš texty přidávat, měnit i odebírat.
+- Před uložením se kontroluje, zda někdo mezitím nezměnil obsah na GitHubu.
+
+TESTOVACÍ VERZE:
+- /free-verze-test/ – neutrální ukázka.
+- /free-verze-test/?preview=1 – neutrální ukázka se všemi 24 dny odemčenými.
+- /?preview=1 – test osobního kalendáře; používá oddělené lokální úložiště, takže test neovlivní skutečný postup Domii.
+
+ZIP neobsahuje .git ani živý content-data.json.

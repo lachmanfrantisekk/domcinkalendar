@@ -1,8 +1,9 @@
 'use strict';
 
-const STORAGE_KEY = 'domii-advent-2026-v3';
-const CONTENT_URL = './content-data.json';
 const PREVIEW_MODE = new URLSearchParams(location.search).get('preview') === '1';
+// Testovací náhled má oddělený postup, aby testování neoznačilo skutečné dny jako otevřené.
+const STORAGE_KEY = PREVIEW_MODE ? 'domii-advent-2026-preview-v1' : 'domii-advent-2026-v3';
+const CONTENT_URL = './content-data.json';
 const WEEKDAY_NAMES = ['neděli', 'pondělí', 'úterý', 'středu', 'čtvrtek', 'pátek', 'sobotu'];
 const WEEKDAY_SHORT = ['Ne', 'Po', 'Út', 'St', 'Čt', 'Pá', 'So'];
 const DEFAULT_STATE = {
