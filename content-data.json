@@ -1,12 +1,6 @@
 {
   "version": 3,
-<<<<<<< HEAD
-  "days": {},
-  "missMe": {},
-  "reasons": null,
-  "goodnight": null
-=======
-  "days": {
+"days": {
     "1": {
       "title": "Welcome, Domii 💕",
       "subtitle": "A little Christmas world just for you",
@@ -103,5 +97,4 @@
     "Dnešní den už můžeš pustit z hlavy. Teď už jen pohodlí, klid a krásné sny. 🌙",
     "Kdybych teď mohl být vedle tebe, přitáhl bych si tě blíž a popřál ti dobrou noc. 🧸"
   ]
->>>>>>> ce46a4c89f9adf2a4829fc8045ba3b1320314808
 }
