@@ -126,26 +126,26 @@
       "tileDetail": "Pár osobních slov jen pro Domii."
     },
     "9": {
-      "title": "A Little Cuddle Break",
-      "subtitle": "Choose your cozy moment",
-      "tileDetail": "Objetí a dvě útulné varianty mazlení.",
+      "title": "A little what??",
+      "subtitle": "dneska si muzes vybratt",
+      "tileDetail": "ale ",
       "choices": [
         [
           "🫂",
-          "Long Hug",
-          "Jedno dlouhé objetí jen pro tebe.",
+          "100% morning hug",
+          "normalne tak 50-50, zitra 100-0",
           "hug"
         ],
         [
           "🧸",
-          "Soft Cuddle",
-          "Jemné a pohodové mazlení.",
+          "cokoli si reknes",
+          "az na urcite veci, nepotrebuji byt jak radek ",
           "cuddle"
         ],
         [
           "💗",
-          "Stay Close",
-          "Chvilka, kdy jsme prostě blízko.",
+          "anything else??",
+          "i dont know",
           "cuddle"
         ]
       ]
