@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee9df">
+  <title>Časová osa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #383a36;
+      --muted: #8d8a80;
+      --paper: #f8f6ef;
+      --accent: #bd654d;
+      --line: #b7b2a7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 38px 18px 64px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(255,255,255,.55), transparent 40%),
+        #e9e5dd;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .sheet {
+      position: relative;
+      width: min(100%, 620px);
+      min-height: 700px;
+      margin: 0 auto;
+      padding: 46px clamp(36px, 10vw, 82px) 52px;
+      overflow: hidden;
+      border: 1px solid rgba(89, 82, 68, .15);
+      border-radius: 2px;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 17% 23%, rgba(153, 135, 101, .045) 0 0.7px, transparent 1px),
+        radial-gradient(ellipse at 74% 69%, rgba(112, 103, 83, .035) 0 0.65px, transparent 1px),
+        linear-gradient(117deg, rgba(255,255,255,.14), transparent 35%, rgba(174,158,127,.025));
+      background-size: 7px 9px, 11px 13px, auto;
+      box-shadow: 0 18px 54px rgba(48, 43, 35, .15), 0 2px 6px rgba(48, 43, 35, .08);
+    }
+
+    .timeline { position: relative; }
+    .hour {
+      height: 57px;
+      overflow: hidden;
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+      transform-origin: top center;
+      transition:
+        height .72s cubic-bezier(.22, 1, .36, 1),
+        opacity .42s ease,
+        transform .72s cubic-bezier(.22, 1, .36, 1);
+      will-change: height, opacity, transform;
+    }
+    .hour-label {
+      display: inline-block;
+      padding: 4px 12px 0 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .025em;
+    }
+
+    .cut-line {
+      position: relative;
+      height: 27px;
+      margin-top: 1px;
+      border-top: 1.5px dashed var(--line);
+      transition: border-color .25s ease, filter .3s ease;
+    }
+    .cut-button {
+      position: absolute;
+      z-index: 1;
+      top: -19px;
+      right: -17px;
+      display: grid;
+      width: 42px;
+      height: 36px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: var(--accent);
+      background: var(--paper);
+      cursor: pointer;
+      transition: color .25s ease, transform .35s cubic-bezier(.2,.8,.2,1), background .25s ease;
+    }
+    .cut-button:hover, .cut-button:focus-visible {
+      color: #8f4938;
+      background: #efebe1;
+      transform: rotate(-12deg) scale(1.1);
+      outline: none;
+    }
+    .cut-button:focus-visible { box-shadow: 0 0 0 3px rgba(189, 101, 77, .23); }
+    .cut-button svg { width: 25px; height: 25px; overflow: visible; }
+
+    .cutting .cut-line {
+      border-color: var(--accent);
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent), transparent 50%));
+    }
+    .cutting .cut-button { animation: snip .72s cubic-bezier(.2,.7,.25,1) both; }
+    .cutting .blade-a { animation: blade-a .2s ease-in-out 3 alternate; }
+    .cutting .blade-b { animation: blade-b .2s ease-in-out 3 alternate; }
+    .hour.removing {
+      height: 0;
+      opacity: 0;
+      transform: translateY(-9px) scaleY(.35);
+    }
+
+    .reset {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      margin: 16px 0 0 auto;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: var(--muted);
+      background: transparent;
+      font: 1.25rem/1 sans-serif;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, transform .35s ease;
+    }
+    .reset:hover, .reset:focus-visible {
+      color: var(--accent);
+      background: rgba(189, 101, 77, .08);
+      transform: rotate(-35deg);
+      outline: none;
+    }
+    .reset:focus-visible { box-shadow: 0 0 0 3px rgba(189, 101, 77, .2); }
+
+    dialog {
+      width: min(360px, calc(100vw - 32px));
+      padding: 20px;
+      border: 1px solid rgba(89, 82, 68, .18);
+      border-radius: 4px;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 17% 23%, rgba(153, 135, 101, .045) 0 .7px, transparent 1px),
+        linear-gradient(117deg, rgba(255,255,255,.12), transparent 50%);
+      background-size: 7px 9px, auto;
+      box-shadow: 0 20px 70px rgba(38, 34, 28, .26);
+    }
+    dialog::backdrop { background: rgba(47, 44, 38, .28); backdrop-filter: blur(3px); }
+    .categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .category {
+      min-height: 44px;
+      padding: 9px 10px;
+      border: 1px solid rgba(97, 91, 78, .16);
+      border-radius: 3px;
+      color: var(--ink);
+      background: rgba(255,255,255,.42);
+      font: 500 .95rem/1.2 "Segoe UI", sans-serif;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .25s ease;
+    }
+    .category:hover, .category:focus-visible {
+      border-color: var(--choice-color, var(--accent));
+      background: color-mix(in srgb, var(--choice-color, var(--accent)) 10%, white);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .category:focus-visible { box-shadow: 0 0 0 3px rgba(189, 101, 77, .17); }
+
+    @keyframes snip {
+      0% { transform: rotate(0) scale(1); }
+      24% { transform: rotate(-23deg) scale(1.18); }
+      45% { transform: rotate(15deg) scale(1.12); }
+      66% { transform: rotate(-13deg) scale(1.09); }
+      100% { transform: rotate(0) scale(1); }
+    }
+    @keyframes blade-a { to { transform: rotate(-18deg); } }
+    @keyframes blade-b { to { transform: rotate(18deg); } }
+    @media (max-width: 520px) {
+      body { padding: 14px 10px 32px; }
+      .sheet { min-height: 650px; padding: 34px 35px 38px; }
+      .hour { height: 53px; }
+      .cut-button { right: -13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <section class="timeline" id="timeline" aria-label="Časová osa dne"></section>
+    <button class="reset" id="reset" type="button" aria-label="Začít znovu" title="Začít znovu">↺</button>
+  </main>
+
+  <dialog id="category-dialog" aria-label="Vyber kategorii">
+    <div class="categories">
+      <button class="category" style="--choice-color:#697f9f" data-category="spánek" type="button">Spánek</button>
+      <button class="category" style="--choice-color:#8b7caa" data-category="škola" type="button">Škola</button>
+      <button class="category" style="--choice-color:#6e9a98" data-category="doprava" type="button">Doprava</button>
+      <button class="category" style="--choice-color:#d28a54" data-category="zábava" type="button">Zábava</button>
+      <button class="category" style="--choice-color:#b67876" data-category="povinnosti" type="button">Povinnosti</button>
+      <button class="category" style="--choice-color:#8d9277" data-category="ostatní" type="button">Ostatní</button>
+    </div>
+  </dialog>
+
+  <script>
+    const timeline = document.querySelector('#timeline');
+    const resetButton = document.querySelector('#reset');
+    const categoryDialog = document.querySelector('#category-dialog');
+    let cutting = false;
+    let pendingCut = null;
+
+    const categoryColors = {
+      'spánek': '#697f9f', 'škola': '#8b7caa', 'doprava': '#6e9a98',
+      'zábava': '#d28a54', 'povinnosti': '#b67876', 'ostatní': '#8d9277'
+    };
+
+    function scissorsIcon() {
+      return `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="7" cy="7" r="3.2"/><circle cx="7" cy="25" r="3.2"/>
+        <path class="blade blade-a" d="M9.3 9.2 25 24.8M9.3 22.8 25 7.2"/>
+        <circle cx="16.9" cy="16" r="1.7" fill="currentColor" stroke="none"/>
+      </svg>`;
+    }
+
+    function getTimes() {
+      const times = [];
+      for (let hour = 0; hour <= 14; hour++) times.push(hour * 60);
+      for (let minute = 15 * 60; minute <= 20 * 60; minute += 30) times.push(minute);
+      for (let hour = 21; hour <= 23; hour++) times.push(hour * 60);
+      return times;
+    }
+
+    function formatTime(totalMinutes) {
+      const hour = Math.floor(totalMinutes / 60);
+      const minute = totalMinutes % 60;
+      return `${hour}:${String(minute).padStart(2, '0')}`;
+    }
+
+    function buildTimeline() {
+      timeline.replaceChildren();
+      for (const [index, time] of getTimes().entries()) {
+        const row = document.createElement('div');
+        row.className = 'hour';
+        row.dataset.index = index;
+        const label = document.createElement('span');
+        label.className = 'hour-label';
+        label.textContent = formatTime(time);
+        const line = document.createElement('div');
+        line.className = 'cut-line';
+        const button = document.createElement('button');
+        button.className = 'cut-button';
+        button.type = 'button';
+        button.setAttribute('aria-label', `Střihnout po ${formatTime(time)}`);
+        button.innerHTML = scissorsIcon();
+        button.addEventListener('click', () => {
+          if (cutting) return;
+          pendingCut = { index, row };
+          categoryDialog.showModal();
+        });
+        line.append(button);
+        row.append(label, line);
+        timeline.append(row);
+      }
+    }
+
+    function cutAt(index, row, category) {
+      if (cutting || !row.isConnected) return;
+      cutting = true;
+      row.style.setProperty('--accent', categoryColors[category]);
+      row.classList.add('cutting');
+      const rows = [...timeline.querySelectorAll('.hour')].filter(item => Number(item.dataset.index) <= index);
+      window.setTimeout(() => {
+        rows.forEach(item => item.classList.add('removing'));
+        window.setTimeout(() => {
+          rows.forEach(item => item.remove());
+          cutting = false;
+        }, 740);
+      }, 700);
+    }
+
+    document.querySelectorAll('.category').forEach(button => {
+      button.addEventListener('click', () => {
+        const selection = pendingCut;
+        const category = button.dataset.category;
+        categoryDialog.close();
+        pendingCut = null;
+        if (selection) cutAt(selection.index, selection.row, category);
+      });
+    });
+
+    categoryDialog.addEventListener('close', () => { pendingCut = null; });
+    resetButton.addEventListener('click', () => {
+      if (cutting) return;
+      buildTimeline();
+    });
+    buildTimeline();
+  </script>
+</body>
+</html>
