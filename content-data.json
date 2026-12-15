@@ -245,25 +245,25 @@
     },
     "16": {
       "title": "A Big Hug",
-      "subtitle": "Choose your very own hug",
-      "tileDetail": "Dvě varianty objetí a jedno extra mazlení.",
+      "subtitle": "Choose your very own dcsn.",
+      "tileDetail": "-",
       "choices": [
         [
           "🤗",
-          "Double Hug",
-          "Dvě objetí místo jednoho.",
+          "Big afternoon hug",
+          "Literally",
           "hug"
         ],
         [
           "🐻",
-          "Bear Hug Plus",
-          "Velké medvědí objetí.",
+          "Afternoon cuddles",
+          "If we have a time",
           "hug"
         ],
         [
           "🌙",
-          "Quiet Cuddle",
-          "Jen klid a být blízko.",
+          "Anything you want",
+          "Literally",
           "cuddle"
         ]
       ]
