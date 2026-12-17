@@ -275,27 +275,27 @@
       "tileDetail": "Krátký osobní dopis jen tak pro radost."
     },
     "18": {
-      "title": "Christmas Baking",
-      "subtitle": "Let’s make something sweet",
-      "tileDetail": "Páteční vánoční pečení — vybereš, co upečete.",
-      "letter": "Domii, dneska nás čeká něco sladkého! 🍪\n\nRád bych si s tebou užil trochu vánočního pečení. Trocha mouky, něco dobrého v troubě a hlavně příjemný čas spolu.\n\nVyber, na co máš chuť. Přesný čas si domluvíme tak, aby se nám to oběma hodilo. ❤️",
+      "title": "Last day??",
+      "subtitle": "Lets enjoy it",
+      "tileDetail": "Friday night??",
+      "letter": "Good morning, dneska jsem plánoval něco jiného, ale nebudeme mít čas, so i hope, že to něčím spravíme❤️",
       "choices": [
         [
           "🍪",
-          "Gingerbread Cookies",
-          "Voňavé perníčky a vánoční nálada.",
+          "Tight lock",
+          "Nepředpokládám, že bys tohle věděla, a jestli to uvidím chatu gpt, tak nic neudělám",
           "baking"
         ],
         [
           "🍫",
-          "Chocolate Cookies",
-          "Čokoládové sušenky, které zmizí rychlostí světla.",
+          "No-mobile day jen pro mě",
+          "But you can have it",
           "baking"
         ],
         [
           "🥐",
-          "Vanilla Crescents",
-          "Křehké vanilkové rohlíčky.",
+          "Whatever you want",
+          "Ale musíš mi to říct, já ti do hlavy neiVdím. AND I MEAN EVERYTHING",
           "baking"
         ]
       ]
