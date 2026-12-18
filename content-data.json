@@ -301,26 +301,26 @@
       ]
     },
     "19": {
-      "title": "Weekend Cuddles",
-      "subtitle": "A Saturday-sized dose of coziness",
-      "tileDetail": "Víkendové objetí nebo mazlení, které si můžeš schovat.",
+      "title": "save it",
+      "subtitle": "-",
+      "tileDetail": "you can save this for tuesday, but who knows??",
       "choices": [
         [
           "🧸",
-          "Cuddle Time",
-          "Mazlení, dokud se nám bude chtít.",
+          "letter for you",
+          "and i will not throw it under my bed",
           "cuddle"
         ],
         [
           "🤗",
-          "Warm Hug",
-          "Objetí, které zahřeje.",
+          "long hug",
+          "very long",
           "hug"
         ],
         [
           "💗",
-          "Just Stay Close",
-          "Jen být chvíli blízko.",
+          "4 letters",
+          "by me",
           "cuddle"
         ]
       ]
